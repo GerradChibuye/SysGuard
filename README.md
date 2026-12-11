@@ -6,7 +6,7 @@ SysGuard is an integrated infrastructure monitoring and remote management platfo
 
 Its operational workflow is:
 
-**Monitor → Detect → Remotely Access → Diagnose → Recover → Verify → Record/Alert**
+**Monitor -- Detect -- Remotely Access -- Diagnose -- Recover -- Verify -- Record/Alert**
 
 ## 1. Core capabilities
 
