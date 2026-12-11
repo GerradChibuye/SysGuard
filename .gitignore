@@ -1,0 +1,41 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Secrets and local configuration
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+.pgpass
+known_hosts
+
+# Runtime data and logs
+*.log
+*.pid
+configuration/loki/data/
+
+# Local database dumps and backups
+*.dump
+*.backup
+*.bak
+
+# Editor and operating-system files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Deployment environment files
+*.env
+!*.env.example

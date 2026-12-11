@@ -1,0 +1,19 @@
+[Unit]
+Description=SysGuard Infrastructure Monitoring
+After=network-online.target postgresql.service
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=sysguard
+Group=sysguard
+WorkingDirectory=/opt/sysguard/application
+EnvironmentFile=/etc/sysguard/sysguard.env
+ExecStart=/opt/sysguard/.venv/bin/python -u /opt/sysguard/application/monitor.py
+Restart=on-failure
+RestartSec=5
+KillSignal=SIGINT
+TimeoutStopSec=15
+
+[Install]
+WantedBy=multi-user.target

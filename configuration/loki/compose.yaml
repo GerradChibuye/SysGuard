@@ -1,0 +1,12 @@
+services:
+  loki:
+    image: grafana/loki:3.6.0
+    container_name: sysguard-loki
+    command: -config.file=/etc/loki/local-config.yaml
+    ports:
+      - "${SYSGUARD_LOKI_BIND_IP:-127.0.0.1}:3100:3100"
+    volumes:
+      - ./loki-config.yaml:/etc/loki/local-config.yaml:ro
+      - ./data:/loki
+    restart: unless-stopped
+    mem_limit: 512m

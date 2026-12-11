@@ -1,0 +1,58 @@
+# SysGuard Prometheus Configuration
+
+global:
+  scrape_interval: 15s
+  evaluation_interval: 15s
+
+  external_labels:
+    monitor: 'sysguard'
+
+# Alertmanager configuration
+alerting:
+  alertmanagers:
+    - static_configs:
+        - targets: ['localhost:9093']
+
+# Alert rules
+rule_files:
+  # - "first_rules.yml"
+  # - "second_rules.yml"
+
+# Scrape configurations
+scrape_configs:
+
+  # Prometheus monitoring
+  - job_name: 'prometheus'
+    scrape_interval: 5s
+    scrape_timeout: 5s
+    static_configs:
+      - targets: ['localhost:9090']
+  - job_name: 'sysguard-web'
+    metrics_path: /probe
+    params:
+      module: [http_2xx]
+    static_configs:
+      - targets:
+          - http://192.168.56.11/
+          - http://192.168.56.11/health
+    relabel_configs:
+      - source_labels: [__address__]
+        target_label: __param_target
+      - source_labels: [__param_target]
+        target_label: instance
+      - target_label: __address__
+        replacement: localhost:9115
+
+  # Local Ubuntu Node Exporter
+  - job_name: 'node'
+    static_configs:
+      - targets: ['localhost:9100']
+
+  # SysGuard Debian monitored servers
+  - job_name: 'sysguard-servers'
+    scrape_interval: 2s
+    scrape_timeout: 1s
+    static_configs:
+      - targets:
+          - '192.168.56.10:9100'
+          - '192.168.56.11:9100'
